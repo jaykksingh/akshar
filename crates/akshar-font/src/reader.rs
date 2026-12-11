@@ -64,7 +64,9 @@ mod tests {
 
     #[test]
     fn reads_big_endian_values_in_order() {
-        let data = [0x12, 0x34, 0xFF, 0xFE, 0, 0, 1, 0, b'c', b'm', b'a', b'p', 7];
+        let data = [
+            0x12, 0x34, 0xFF, 0xFE, 0, 0, 1, 0, b'c', b'm', b'a', b'p', 7,
+        ];
         let mut r = Reader::new(&data);
         assert_eq!(r.u16(), Ok(0x1234));
         assert_eq!(r.i16(), Ok(-2));

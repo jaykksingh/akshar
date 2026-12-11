@@ -92,7 +92,12 @@ mod tests {
     fn every_vowel_sign_has_a_position_and_nothing_else_does() {
         for c in block() {
             let is_sign = category(c) == Category::VowelSign;
-            assert_eq!(matra_position(c).is_some(), is_sign, "U+{:04X}", u32::from(c));
+            assert_eq!(
+                matra_position(c).is_some(),
+                is_sign,
+                "U+{:04X}",
+                u32::from(c)
+            );
         }
     }
 

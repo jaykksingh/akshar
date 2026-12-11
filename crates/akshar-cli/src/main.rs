@@ -111,11 +111,18 @@ fn font_info(args: &[String]) -> Result<(), String> {
     let font = Font::parse(&data).map_err(|e| e.to_string())?;
     println!("{path}: {} tables", font.tables().len());
     for t in font.tables() {
-        println!("  {}  {:>9} bytes", String::from_utf8_lossy(&t.tag), t.length);
+        println!(
+            "  {}  {:>9} bytes",
+            String::from_utf8_lossy(&t.tag),
+            t.length
+        );
     }
     let cmap = font.cmap().map_err(|e| e.to_string())?;
     let sample = "कखगघङ";
-    let mapped = sample.chars().filter(|&c| cmap.glyph_id(c).is_some()).count();
+    let mapped = sample
+        .chars()
+        .filter(|&c| cmap.glyph_id(c).is_some())
+        .count();
     println!(
         "cmap format {}: {mapped} of {} sample Devanagari letters mapped",
         cmap.format(),
