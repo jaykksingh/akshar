@@ -1,0 +1,13 @@
+[package]
+name = "akshar-corpus"
+description = "Seeded syllable-grammar generator for shaping test words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+akshar-indic.workspace = true

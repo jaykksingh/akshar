@@ -1,0 +1,21 @@
+# Build output
+/target/
+**/*.rs.bk
+
+# Third-party sources used only as checkers (HarfBuzz, FreeType, fonts,
+# Unicode data). Uploaded separately with their own licence files; never
+# committed here. See docs/THIRD_PARTY.md.
+/third_party/
+
+# Generated corpora, reference outputs, renders and PDFs
+/corpus/
+/out/
+*.pdf
+
+# Tooling
+node_modules/
+web/dist/
+.venv/
+__pycache__/
+.DS_Store
+*.log

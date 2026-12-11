@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/akshar-font",
+    "crates/akshar-indic",
+    "crates/akshar-corpus",
+    "crates/akshar-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/jaykksingh/akshar"
+rust-version = "1.75"
+
+[workspace.dependencies]
+akshar-font = { path = "crates/akshar-font" }
+akshar-indic = { path = "crates/akshar-indic" }
+akshar-corpus = { path = "crates/akshar-corpus" }

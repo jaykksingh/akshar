@@ -1,0 +1,10 @@
+[package]
+name = "akshar-font"
+description = "OpenType font reader"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]

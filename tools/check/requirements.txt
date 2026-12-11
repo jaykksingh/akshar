@@ -1,0 +1,5 @@
+# Checkers only. None of these is linked into Akshar.
+uharfbuzz
+freetype-py
+pypdfium2
+scipy
