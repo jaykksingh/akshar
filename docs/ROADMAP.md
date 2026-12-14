@@ -42,22 +42,34 @@ and Akshar does not split text into script runs yet. These numbers describe
 the generator's words only. They are not HarfBuzz's own test files, and they
 are not yet the stated targets.
 
-## Next phase: Devanagari against HarfBuzz's test files
+## Next phase: Devanagari against HarfBuzz's own tests
 
 Scope:
 
-- A runner for HarfBuzz's Devanagari shaping test files that lists every case
-  as pass or fail with the first differing glyph.
-- Split text into script runs, so mixed Latin and Devanagari lines shape the
-  way the reference does.
-- Replace the hand-written Devanagari tables with tables generated from
-  Unicode's `IndicSyllabicCategory.txt` and `IndicPositionalCategory.txt`.
-- Fix every mismatch the runner finds, and add a test for each.
+- A runner (`akshar hbtest`) for HarfBuzz's Devanagari `.tests` files. It
+  prints every case as pass or fail with the first differing glyph, and reads
+  glyph names from the font's `post` table.
+- A licence audit of the test fonts. Cases whose font is not clearly under a
+  permissive licence are dropped and listed in `third_party/DROPPED_TESTS.md`.
+- Devanagari character tables generated from Unicode's
+  `IndicSyllabicCategory.txt` and `IndicPositionalCategory.txt`, replacing the
+  hand-written ones, with a test that lists every difference.
+- A fix and a regression test for every failing case.
+- Script runs, so mixed Latin and Devanagari lines shape the way the
+  reference does.
+- A mismatch report sorted by cause for generated words in Noto Sans and Noto
+  Serif Devanagari.
 
 Done when:
 
-- 100% of HarfBuzz's Devanagari test cases give identical glyph IDs,
-  clusters, advances and offsets.
-- Each fixed case has a test in this repository.
+- 100% of the kept HarfBuzz Devanagari cases give identical glyph IDs,
+  clusters, advances and offsets, with the kept and dropped counts reported.
+- The generated tables agree with the Unicode data on every code point in
+  U+0900 to U+097F and U+1CD0 to U+1CFF.
+- 100 mixed-script lines match the per-run HarfBuzz reference.
+- At least 99.9% of 1,000,000 generated words in Noto Sans Devanagari match
+  HarfBuzz, with every mismatch listed by cause; the match rate on 100,000
+  words in Noto Serif Devanagari is reported.
 - `cargo fmt --all`, `cargo clippy --workspace --all-targets -- -D warnings`
-  and `cargo test --workspace` stay clean and under a few seconds.
+  and `cargo test --workspace` stay clean, and the tests run in under 10
+  seconds.
