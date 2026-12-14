@@ -9,6 +9,7 @@ dependencies = [
  "akshar-corpus",
  "akshar-font",
  "akshar-indic",
+ "akshar-shape",
 ]
 
 [[package]]
@@ -25,3 +26,12 @@ version = "0.1.0"
 [[package]]
 name = "akshar-indic"
 version = "0.1.0"
+
+[[package]]
+name = "akshar-shape"
+version = "0.1.0"
+dependencies = [
+ "akshar-corpus",
+ "akshar-font",
+ "akshar-indic",
+]

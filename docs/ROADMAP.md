@@ -1,73 +1,63 @@
 # Roadmap
 
-## Done when
+## What exists now
 
-1. Shaping output (glyph IDs, clusters, advances and offsets, exactly as
-   `hb-shape` prints them) matches HarfBuzz on 100% of its Devanagari test
-   cases first, then on its test cases for the other eight scripts.
-2. On one million generated words per script, set in the Noto fonts, at least
-   99.9% match HarfBuzz exactly, and every mismatch is listed and sorted by
-   cause.
-3. The corpus exercises every substitution and positioning rule in each Noto
-   font at least once, shown by a coverage report.
-4. Line breaking passes all of Unicode's `LineBreakTest.txt`; syllable and
-   grapheme splitting passes `GraphemeBreakTest.txt`.
-5. Glyphs drawn with hinting off match FreeType's unhinted rendering within
-   one grey level on 99% of pixels, at 9 to 72 px.
-6. PDFs pass `qpdf --check`, open in Chrome and LibreOffice, and copy out
-   their original Unicode text (checked with pypdfium2 and Akshar's own
-   decoder for ToUnicode and ActualText).
-7. A 200-page mixed-script book typesets in under 10 seconds, and repeated
-   runs give byte-identical PDFs.
+Devanagari works from text to a drawn picture, with a real OpenType font.
 
-## Sessions
+- **Font reader** (`akshar-font`): table directory, including `.ttc`
+  collections; `cmap` formats 4 and 12; `head`, `hhea`, `maxp`, `hmtx`;
+  TrueType outlines from `glyf`/`loca` (simple and composite glyphs); `GDEF`;
+  `GSUB` lookup types 1 to 6 (single, multiple, alternate, ligature, context,
+  chained context); `GPOS` single and pair adjustment, context and chained
+  context, mark to base, mark to ligature and mark to mark. CFF outlines
+  (`OTTO` fonts) are not read yet.
+- **Script data** (`akshar-indic`): script detection for nine scripts;
+  Devanagari categories and vowel-sign positions; a syllable splitter.
+- **Shaper** (`akshar-shape`): Devanagari only. Syllables, dotted circle for
+  broken syllables, nukta composition, base consonant search, reph, half
+  forms, below-base forms, pre-base vowel sign, ZWJ and ZWNJ, the Indic
+  feature order (`nukt akhn rphf rkrf pref blwf abvf half pstf vatu cjct`,
+  then `pres abvs blws psts haln`, then `calt clig liga rclt`), `GPOS` marks
+  and cluster numbers.
+- **Drawing**: glyph outlines to SVG (`akshar render`). No rasteriser yet.
+- **Commands** (`akshar-cli`): `shape`, `render`, `corpus`, `syllables`,
+  `font-info`.
+- **Checking** (`tools/check`): `hb_reference.py` shapes a word list with
+  HarfBuzz; `compare.py` lines the two outputs up and reports the match rate
+  and the first mismatches.
 
-### 0. Basic setup (done)
+Measured with Noto Sans Devanagari 2.007 against HarfBuzz 15 (uharfbuzz 0.57),
+on words from `akshar-corpus` (common words, every consonant pair and triple
+joined by a virama, and invalid sequences):
 
-- Cargo workspace: `akshar-font`, `akshar-indic`, `akshar-corpus`,
-  `akshar-cli`. No external crates.
-- Font reader: table directory and `cmap` formats 4 and 12.
-- Script detection for the nine scripts, a first Devanagari character table,
-  and a Devanagari syllable splitter.
-- Seeded Devanagari corpus generator: common words, an exhaustive walk of
-  consonant pairs and triples, and invalid sequences.
-- HarfBuzz reference script (`tools/check/hb_reference.py`).
+| Set | Words | Exact matches |
+| --- | ---: | ---: |
+| `corpus --count 200 --seed 1` | 200 | 200 |
+| `corpus --count 300000 --seed 7` | 300,000 | 300,000 |
+| 25 hand-typed lines of real Hindi, Marathi and Sanskrit | 25 | 24 |
 
-### 1. Checkers, grammar and font reader
+The one hand-typed difference is a line that mixes Latin and Devanagari: the
+reference script hands HarfBuzz the whole line as one run in the Latin script,
+and Akshar does not split text into script runs yet. These numbers describe
+the generator's words only. They are not HarfBuzz's own test files, and they
+are not yet the stated targets.
 
-- Checkers running from pip, or built from `third_party/`.
-- Runner for HarfBuzz's test files, listing each case as pass or fail.
-- Character tables generated from Unicode's IndicSyllabicCategory and
-  IndicPositionalCategory files.
-- Font reader: `head`, `hhea`, `hmtx`, `maxp`, `glyf`/`loca`, `GDEF`, and the
-  GSUB and GPOS lookups that Indic fonts use most.
+## Next phase: Devanagari against HarfBuzz's test files
 
-### 2. Devanagari shaper
+Scope:
 
-- Reph, half forms, pre-base vowel signs, conjuncts and below-base forms, the
-  Indic feature order, and mark positioning.
-- Dotted-circle insertion for broken syllables.
-- Target: 100% of HarfBuzz's Devanagari test cases.
+- A runner for HarfBuzz's Devanagari shaping test files that lists every case
+  as pass or fail with the first differing glyph.
+- Split text into script runs, so mixed Latin and Devanagari lines shape the
+  way the reference does.
+- Replace the hand-written Devanagari tables with tables generated from
+  Unicode's `IndicSyllabicCategory.txt` and `IndicPositionalCategory.txt`.
+- Fix every mismatch the runner finds, and add a test for each.
 
-### 3. The other eight scripts
+Done when:
 
-- Grammars and character tables for Bengali, Gurmukhi, Gujarati, Odia,
-  Tamil, Telugu, Kannada and Malayalam.
-- Million-word runs with mismatch reports sorted by cause, and rule coverage.
-
-### 4. Glyph drawing and text segmentation
-
-- Outline flattening and an exact-area anti-aliased fill, checked against
-  FreeType.
-- Unicode line and grapheme breaking.
-
-### 5. Typesetter
-
-- Line breaking that respects syllables, justification, page layout, and
-  mixed Indian and Latin scripts.
-
-### 6. PDF, playground and benchmarks
-
-- PDF writer with font subsetting, ToUnicode and ActualText.
-- Browser playground (WebAssembly) showing each shaping step.
-- Benchmark dashboard.
+- 100% of HarfBuzz's Devanagari test cases give identical glyph IDs,
+  clusters, advances and offsets.
+- Each fixed case has a test in this repository.
+- `cargo fmt --all`, `cargo clippy --workspace --all-targets -- -D warnings`
+  and `cargo test --workspace` stay clean and under a few seconds.

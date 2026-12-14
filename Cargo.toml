@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/akshar-font",
     "crates/akshar-indic",
+    "crates/akshar-shape",
     "crates/akshar-corpus",
     "crates/akshar-cli",
 ]
@@ -17,4 +18,5 @@ rust-version = "1.75"
 [workspace.dependencies]
 akshar-font = { path = "crates/akshar-font" }
 akshar-indic = { path = "crates/akshar-indic" }
+akshar-shape = { path = "crates/akshar-shape" }
 akshar-corpus = { path = "crates/akshar-corpus" }

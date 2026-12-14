@@ -20,6 +20,22 @@ separate upload.
 From pip, as checkers only: `uharfbuzz` (Apache 2.0), `freetype-py` (BSD),
 `pypdfium2` (Apache 2.0 or BSD), SciPy (BSD).
 
+## The test font in use today
+
+| Item | Detail |
+| --- | --- |
+| Font | Noto Sans Devanagari 2.007, `NotoSansDevanagari-Regular.ttf` (unhinted) |
+| Source | The `NotoSansDevanagari-v2.007` release of `github.com/notofonts/devanagari` |
+| Licence | SIL Open Font License 1.1; the licence file is saved beside the font as `third_party/fonts/OFL.txt` |
+| Use | Test input only: tests, `akshar shape`, `akshar render` and the HarfBuzz comparison. Akshar does not embed, subset, convert or redistribute it. |
+| Fetch | `tools/fetch_test_font.sh`, or set `AKSHAR_TEST_FONT` to your own copy |
+
+`third_party/` is in `.gitignore`, so the font cannot be committed by accident.
+Tests that need it look at `AKSHAR_TEST_FONT`, then at
+`third_party/fonts/NotoSansDevanagari-Regular.ttf`, and skip with a message
+when neither exists. The `uharfbuzz` wheel from pip (Apache 2.0) is used only
+by `tools/check/hb_reference.py`.
+
 ## HarfBuzz test fonts
 
 HarfBuzz's code is MIT-licensed, but the fonts in its test folders come from

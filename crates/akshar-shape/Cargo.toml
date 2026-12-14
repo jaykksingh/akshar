@@ -1,0 +1,15 @@
+[package]
+name = "akshar-shape"
+description = "Indic shaper and glyph drawing for Akshar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+akshar-font.workspace = true
+akshar-indic.workspace = true
+
+[dev-dependencies]
+akshar-corpus.workspace = true
